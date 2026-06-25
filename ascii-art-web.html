@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generate Ascii Art</title>
+
+  <style>
+    body {
+      background: #f0f2f5;
+      padding: 40px 20px;
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .container {
+      max-width: 900px;
+      background-color: #fff;
+      margin: 0 auto;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      font-weight: bold;
+      color: #2c3e50;
+      margin-bottom: 25px;
+      font-size: 28px;
+      border-bottom: 3px solid #3498db;
+      display: inline-block;
+      padding-bottom: 8px;
+    }
+
+    .text-wrapper {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .group-input {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .text-input {
+      width: 70%;
+      padding: 12px 15px;
+      font-size: 16px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      margin-right: 10px;
+      font-family: monospace;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: #3498db;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: #3498db;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #2980b9;
+    }
+
+    .btn-reset {
+      background: #e74c3c;
+      color: white;
+    }
+
+    .btn-reset:hover {
+      background: #c0392b;
+    }
+
+    .option-group {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .radio-group {
+      margin: 10px 0;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .radio-group label {
+      cursor: pointer;
+      margin-left: 5px;
+    }
+
+    select {
+      padding: 8px 12px;
+      margin: 0 8px;
+      border: 2px solid #ddd;
+      border-radius: 6px;
+      background: white;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: #3498db;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 15px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      background: #fafafa;
+      resize: none;
+      margin-top: 10px;
+      box-sizing: border-box;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #3498db;
+    }
+
+    .output-box {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .reset-link {
+  display: inline-block;
+  padding: 12px 24px;
+  font-size: 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+  background: #e74c3c;
+  color: white;
+  transition: 0.3s;
+}
+
+.reset-link:hover {
+  background: #c0392b;
+}
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="text-wrapper">
+      <h1>ASCII ART GENERATOR</h1>
+    </div>
+
+    <form action="/ascii-art" method="POST">
+
+      <div class="group-input">
+
+        <input
+          type="text"
+          name="ascii"
+          class="text-input"
+          placeholder="Enter your text ......"
+          value="{{.Text}}"
+          required
+        />
+
+        <button type="submit" class="btn-primary">
+          Get Art
+        </button>
+
+        <a href="/" class="btn-reset reset-link">
+          Cancel
+        </a>
+
+      </div>
+
+      <div class="option-group">
+
+        <div class="radio-group">
+
+          <label>
+            <input
+              type="radio"
+              name="fontstyle"
+              value="standard"
+              {{if eq .Banner "standard"}}checked{{end}}
+            />
+            Standard
+          </label>
+
+          <label>
+            <input
+              type="radio"
+              name="fontstyle"
+              value="shadow"
+              {{if eq .Banner "shadow"}}checked{{end}}
+            />
+            Shadow
+          </label>
+
+          <label>
+            <input
+              type="radio"
+              name="fontstyle"
+              value="thinkertoy"
+              {{if eq .Banner "thinkertoy"}}checked{{end}}
+            />
+            Thinkertoy
+          </label>
+
+        </div>
+
+        <div style="margin-top: 12px;">
+
+          <select name="color">
+
+            <option value="red" {{if eq .Color "red"}}selected{{end}}>
+              Red
+            </option>
+
+            <option value="green" {{if eq .Color "green"}}selected{{end}}>
+              Green
+            </option>
+
+            <option value="blue" {{if eq .Color "blue"}}selected{{end}}>
+              Blue
+            </option>
+
+            <option value="cyan" {{if eq .Color "cyan"}}selected{{end}}>
+              Cyan
+            </option>
+
+            <option value="yellow" {{if eq .Color "yellow"}}selected{{end}}>
+              Yellow
+            </option>
+
+            <option value="magenta" {{if eq .Color "magenta"}}selected{{end}}>
+              Magenta
+            </option>
+
+            <option value="white" {{if eq .Color "white"}}selected{{end}}>
+              White
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+      <div class="output-box">
+
+        <textarea
+          name="output"
+          rows="20"
+          cols="80"
+          wrap="off"
+          style="color: {{.Color}};"
+          placeholder="Your ASCII art will appear here..."
+          readonly
+        >{{.Result}}</textarea>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</body>
+
+</html>
+
